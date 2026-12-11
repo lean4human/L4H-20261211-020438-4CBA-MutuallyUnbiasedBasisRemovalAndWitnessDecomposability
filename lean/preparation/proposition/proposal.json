@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $d$ and $m$, let $B_0,\\ldots,B_{m-1}$ be pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$, with $B_0$ the computational basis. Write $J=\\{0,\\ldots,m-1\\}$ and $P_{\\alpha i}=|i_\\alpha\\rangle\\langle i_\\alpha|$ for the projector onto the indexed vector of $B_\\alpha$. For a shift $s$ modulo $d$ and a set $T\\subseteq J$ containing $0$, use the partially transposed witness construction of the paper,",
+      "id": "ordered-bases",
+      "lean_fragment": "  ∃ (d m : ℕ) (hd : 0 < d) (hm : 0 < m)\n      (U : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (s : Fin d) (S : Finset (Fin m)),\n    let zeroBasis : Fin m := ⟨0, hm⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all distinct $\\alpha,\\beta$ and all $i,j$, mutual unbiasedness means $|\\langle i_\\alpha\\mid j_\\beta\\rangle|^2=1/d$. Conjugation and partial transpose on the second subsystem are taken in the computational basis. The index $\\ell+s$ is reduced modulo $d$. Deleting measurements keeps the computational setting, its outcome pairing and all other retained settings. The identity in the witness acts on $\\mathbb C^d\\otimes\\mathbb C^d$.",
+      "id": "mutual-unbiasedness",
+      "lean_fragment": "    (∀ α, U α ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n    U zeroBasis = 1 ∧\n    (∀ α β, α ≠ β → ∀ i j,\n      ‖(Matrix.conjTranspose (U α) * U β) i j‖ ^ 2 = 1 / (d : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$J=\\{0,\\ldots,m-1\\}$ and $P_{\\alpha i}=|i_\\alpha\\rangle\\langle i_\\alpha|$ for the projector onto the indexed vector of $B_\\alpha$. For a shift $s$ modulo $d$ and a set $T\\subseteq J$ containing $0$, use the partially transposed witness construction of the paper,",
+      "id": "shift-and-projectors",
+      "lean_fragment": "    let shiftedProjector : BipartiteMatrix :=\n      Finset.univ.sum fun l : Fin d =>\n        Matrix.single (l, l + s) (l, l + s) (1 : ℂ)\n    let projector (α : Fin m) (i : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n      Matrix.vecMulVec (fun x => U α x i) (fun x => star (U α x i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nW^\\Gamma(T,s)=\n\\frac{d+|T|-1}{d}I\n-\\sum_{\\ell=0}^{d-1}P_{0\\ell}\\otimes P_{0,\\ell+s}\n-\\sum_{\\alpha\\in T\\setminus\\{0\\}}\\sum_{i=0}^{d-1} P_{\\alpha i}\\otimes\\overline{P_{\\alpha i}} .\n$$",
+      "id": "partially-transposed-operator",
+      "lean_fragment": "    let witness (T : Finset (Fin m)) : BipartiteMatrix :=\n      (((d : ℂ) + (T.card : ℂ) - 1) / (d : ℂ)) • 1 - shiftedProjector -\n        (T.erase zeroBasis).sum (fun α =>\n          Finset.univ.sum fun i : Fin d =>\n            Matrix.kronecker (projector α i) ((projector α i).map (star : ℂ → ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist such $d,m$, bases and a shift $s$, together with a proper subset $S\\subsetneq J$ containing $0$, for which $W^\\Gamma(J,s)$ is a decomposable entanglement witness and $W^\\Gamma(S,s)$ is a nondecomposable entanglement witness?",
+      "id": "proper-retention",
+      "lean_fragment": "    (∀ α β, α ≠ β → ∀ i j,\n      ‖(Matrix.conjTranspose (U α) * U β) i j‖ ^ 2 = 1 / (d : ℝ)) ∧\n    zeroBasis ∈ S ∧ S.card < m ∧\n    ¬ (witness Finset.univ).PosSemidef ∧\n    isDecomposable (witness Finset.univ) ∧\n    ¬ isDecomposable (witness S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Hermitian operator is decomposable if it is of the form $A+B^\\Gamma$ with $A,B\\succeq 0$.",
+      "id": "decomposition",
+      "lean_fragment": "    let BipartiteMatrix := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n    let partialTranspose (M : BipartiteMatrix) : BipartiteMatrix :=\n      Matrix.of fun x y => M (x.1, y.2) (y.1, x.2)\n    let isDecomposable (M : BipartiteMatrix) : Prop :=\n      ∃ A B : BipartiteMatrix,\n        A.PosSemidef ∧ B.PosSemidef ∧ M = A + partialTranspose B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Hermitian operator is decomposable if it is of the form $A+B^\\Gamma$ with $A,B\\succeq 0$. Equations (2) and (3) give nonnegative expectations on all separable states for both operators in the question. For the larger family the entanglement-witness condition also requires a strictly negative eigenvalue.",
+      "id": "full-witness",
+      "lean_fragment": "    ¬ (witness Finset.univ).PosSemidef ∧\n    isDecomposable (witness Finset.univ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Hermitian operator is decomposable if it is of the form $A+B^\\Gamma$ with $A,B\\succeq 0$. Equations (2) and (3) give nonnegative expectations on all separable states for both operators in the question. For the larger family the entanglement-witness condition also requires a strictly negative eigenvalue. For the smaller family nondecomposability already implies this condition.",
+      "id": "retained-witness",
+      "lean_fragment": "    zeroBasis ∈ S ∧ S.card < m ∧\n    ¬ (witness Finset.univ).PosSemidef ∧\n    isDecomposable (witness Finset.univ) ∧\n    ¬ isDecomposable (witness S)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8b52dcfcf08a227db22ed197b1ebc2544a9bee0",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expresses this question using a full family and a proper subfamily. It constructs both partial transposes from the same indexed bases and the same modular shift, and requires the full operator to be a genuine decomposable entanglement witness.",
+      "credit": "Joonwoo Bae, Anindita Bera, Dariusz Chruściński, Beatrix C. Hiesmayr and Daniel McNulty posed the deletion question in the last paragraph of Section IX of their paper. Sections I and II give the witness criterion, decomposability definition and measurement construction.",
+      "motivation": "The authors ask whether deleting measurement settings from one mutually unbiased family can make its witness detect entanglement with positive partial transpose. The question keeps the outcome pairing fixed, so any change is due to deletion.",
+      "statement": "For positive integers $d$ and $m$, let $B_0,\\ldots,B_{m-1}$ be pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$, with $B_0$ the computational basis. Write $J=\\{0,\\ldots,m-1\\}$ and $P_{\\alpha i}=|i_\\alpha\\rangle\\langle i_\\alpha|$ for the projector onto the indexed vector of $B_\\alpha$. For a shift $s$ modulo $d$ and a set $T\\subseteq J$ containing $0$, use the partially transposed witness construction of the paper,\n$$\nW^\\Gamma(T,s)=\n\\frac{d+|T|-1}{d}I\n-\\sum_{\\ell=0}^{d-1}P_{0\\ell}\\otimes P_{0,\\ell+s}\n-\\sum_{\\alpha\\in T\\setminus\\{0\\}}\\sum_{i=0}^{d-1} P_{\\alpha i}\\otimes\\overline{P_{\\alpha i}} .\n$$\nDo there exist such $d,m$, bases and a shift $s$, together with a proper subset $S\\subsetneq J$ containing $0$, for which $W^\\Gamma(J,s)$ is a decomposable entanglement witness and $W^\\Gamma(S,s)$ is a nondecomposable entanglement witness?",
+      "title": "Can removing mutually unbiased bases make a decomposable witness nondecomposable?"
+    },
+    "zh": {
+      "contribution": "该命题用一个完整基族及其真子族表述这一问题。两个部分转置后的见证使用同一族有序基和同一个模维数移位，并明确要求完整基族的可分解算子确实是纠缠见证。",
+      "credit": "Joonwoo Bae、Anindita Bera、Dariusz Chruściński、Beatrix C. Hiesmayr 和 Daniel McNulty 在原论文第九节结语的最后一段提出删减问题。第一、二节给出纠缠见证和可分解性的判据以及测量算子的构造。",
+      "motivation": "原作者问，在同一族相互无偏基中删去部分测量设置，是否能让原本可分解的纠缠见证检测到部分转置为正半定的纠缠态。删减前后保留已有测量设置的结果配对。",
+      "statement": "取正整数 $d,m$，令 $B_0,\\ldots,B_{m-1}$ 为 $\\mathbb C^d$ 中两两相互无偏的正交归一基，其中 $B_0$ 是计算基。记 $J=\\{0,\\ldots,m-1\\}$，以 $P_{\\alpha i}=|i_\\alpha\\rangle\\langle i_\\alpha|$ 表示到 $B_\\alpha$ 的第 $i$ 个基向量上的投影。给定模 $d$ 的移位 $s$ 和含 $0$ 的指标集 $T\\subseteq J$，按原论文取部分转置后的见证算子\n$$\nW^\\Gamma(T,s)=\n\\frac{d+|T|-1}{d}I\n-\\sum_{\\ell=0}^{d-1}P_{0\\ell}\\otimes P_{0,\\ell+s}\n-\\sum_{\\alpha\\in T\\setminus\\{0\\}}\\sum_{i=0}^{d-1} P_{\\alpha i}\\otimes\\overline{P_{\\alpha i}} .\n$$\n是否存在这样的 $d,m$、基族和移位 $s$，以及含 $0$ 的真子集 $S\\subsetneq J$，使 $W^\\Gamma(J,s)$ 是可分解纠缠见证，而 $W^\\Gamma(S,s)$ 是不可分解纠缠见证？",
+      "title": "删减相互无偏基能否使可分解见证变为不可分解见证？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020438-4CBA-MutuallyUnbiasedBasisRemovalAndWitnessDecomposability",
+  "review_scope": {
+    "boundary_cases": "Dimension one and a family of size one remain in the quantifier domains. The witness conditions exclude dimension one and proper retention of the computational setting excludes size one. The zero residue remains allowed. A retained family consisting of the computational basis alone gives a positive semidefinite operator and cannot satisfy the smaller witness condition.",
+    "correspondence": {
+      "conclusion": "The full partially transposed operator must be a decomposable entanglement witness with a negative eigenvalue. The retained operator must be nondecomposable, which forces it to have a negative eigenvalue.",
+      "correspondence": "Unitary columns give the paper's indexed vectors. The sums and second-factor conjugation implement Section II. Membership and cardinality implement deletion. Positive semidefinite matrix decomposition and failure of positive semidefiniteness encode the two requested witness conditions.",
+      "definitions": "Section I gives the witness criterion and the positive semidefinite decomposition. Section II gives ordered orthonormal bases, the computational pairing, normalization and the partial transpose of equation four.",
+      "hypotheses": "Positive local dimension and family size, pairwise mutually unbiased orthonormal bases, a shared modular shift and a proper retained subset containing the computational setting specify the two witnesses.",
+      "reviewer": "site-review-FmaHpHvSjOgb61asiwXu3yaYrJtl0Za6-tqiDlI-0KI",
+      "scope": "This is the setting-deletion question with fixed outcome pairings in the paper's shifted construction. Its scope comes from Section IX and Section II of the five authors' original paper.",
+      "source_statement": "The deletion question is the first sentence of the last paragraph of Section IX on page eight of arXiv version two. It asks for a transition from a decomposable witness to a nondecomposable witness after reducing the measurement settings."
+    },
+    "dependencies": "The correspondence uses the witness definition and decomposition on pages one and two, the separable bounds and operator construction on page three, and the fixed-pairing reading of the question on page eight. The Lean statement is self-contained over Mathlib.",
+    "domains": "The parameters range over positive natural dimensions and family sizes. Finite indices range over the bases and the outcomes, and the shift ranges over all residue classes of the local dimension. Operators act on the tensor product of the two local spaces.",
+    "nonvacuity": "There is no implication with freely chosen inconsistent hypotheses. The existential variables must jointly satisfy the unitary, unbiasedness and subset conditions, and both witnesses must pass their respective operator tests on that same data.",
+    "preparer": "site-publication-c8b52dcfcf08a227db22ed197b1ebc2544a9bee0",
+    "reviewer": "site-review-FmaHpHvSjOgb61asiwXu3yaYrJtl0Za6-tqiDlI-0KI",
+    "source_sha256": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39",
+    "target_digest": "5fad1040b90ec0c2f59c4276f9714c639b5d2856bbd6e830ead14410b26bd843"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joonwoo Bae",
+      "Anindita Bera",
+      "Dariusz Chruściński",
+      "Beatrix C. Hiesmayr",
+      "Daniel McNulty"
+    ],
+    "locator": "Section IX, page 8 of arXiv version 2, in the final paragraph of the conclusions.",
+    "path": "README.md",
+    "prior_credit": "The five authors pose the question in the conclusions and define the witnesses and decomposability earlier in the same paper.",
+    "revision": "c8b52dcfcf08a227db22ed197b1ebc2544a9bee0",
+    "sha256": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39"
+  },
+  "source_digest": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39",
+  "sources": {
+    "README.md": {
+      "sha256": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∃ (d m : ℕ) (hd : 0 < d) (hm : 0 < m)\n      (U : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (s : Fin d) (S : Finset (Fin m)),\n    let zeroBasis : Fin m := ⟨0, hm⟩\n    let BipartiteMatrix := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n    let partialTranspose (M : BipartiteMatrix) : BipartiteMatrix :=\n      Matrix.of fun x y => M (x.1, y.2) (y.1, x.2)\n    let isDecomposable (M : BipartiteMatrix) : Prop :=\n      ∃ A B : BipartiteMatrix,\n        A.PosSemidef ∧ B.PosSemidef ∧ M = A + partialTranspose B\n    let shiftedProjector : BipartiteMatrix :=\n      Finset.univ.sum fun l : Fin d =>\n        Matrix.single (l, l + s) (l, l + s) (1 : ℂ)\n    let projector (α : Fin m) (i : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n      Matrix.vecMulVec (fun x => U α x i) (fun x => star (U α x i))\n    let witness (T : Finset (Fin m)) : BipartiteMatrix :=\n      (((d : ℂ) + (T.card : ℂ) - 1) / (d : ℂ)) • 1 - shiftedProjector -\n        (T.erase zeroBasis).sum (fun α =>\n          Finset.univ.sum fun i : Fin d =>\n            Matrix.kronecker (projector α i) ((projector α i).map (star : ℂ → ℂ)))\n    (∀ α, U α ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n    U zeroBasis = 1 ∧\n    (∀ α β, α ≠ β → ∀ i j,\n      ‖(Matrix.conjTranspose (U α) * U β) i j‖ ^ 2 = 1 / (d : ℝ)) ∧\n    zeroBasis ∈ S ∧ S.card < m ∧\n    ¬ (witness Finset.univ).PosSemidef ∧\n    isDecomposable (witness Finset.univ) ∧\n    ¬ isDecomposable (witness S)\n",
+    "state": "preparing",
+    "target_digest": "5fad1040b90ec0c2f59c4276f9714c639b5d2856bbd6e830ead14410b26bd843"
+  },
+  "target_id": "proposition"
+}
