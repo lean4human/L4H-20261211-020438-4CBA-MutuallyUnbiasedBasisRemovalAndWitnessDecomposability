@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020438-4CBA-MutuallyUnbiasedBasisRemovalAndWitnessDecomposability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $d$ and $m$, let $B_0,\\ldots,B_{m-1}$ be pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$, with $B_0$ the computational basis. Write $J=\\{0,\\ldots,m-1\\}$ and $P_{\\alpha i}=|i_\\alpha\\rangle\\langle i_\\alpha|$ for the projector onto the indexed vector of $B_\\alpha$. For a shift $s$ modulo $d$ and a set $T\\subseteq J$ containing $0$, use the partially transposed witness construction of the paper,\n$$\nW^\\Gamma(T,s)=\n\\frac{d+|T|-1}{d}I\n-\\sum_{\\ell=0}^{d-1}P_{0\\ell}\\otimes P_{0,\\ell+s}\n-\\sum_{\\alpha\\in T\\setminus\\{0\\}}\\sum_{i=0}^{d-1} P_{\\alpha i}\\otimes\\overline{P_{\\alpha i}} .\n$$\nDo there exist such $d,m$, bases and a shift $s$, together with a proper subset $S\\subsetneq J$ containing $0$, for which $W^\\Gamma(J,s)$ is a decomposable entanglement witness and $W^\\Gamma(S,s)$ is a nondecomposable entanglement witness?",
+          "title": "Can removing mutually unbiased bases make a decomposable witness nondecomposable?",
+          "value": "This question asks whether retaining fewer settings in a single mutually unbiased family can enable the witness to detect a state with positive partial transpose when the witness from the larger family is decomposable."
+        },
+        "zh": {
+          "statement": "取正整数 $d,m$，令 $B_0,\\ldots,B_{m-1}$ 为 $\\mathbb C^d$ 中两两相互无偏的正交归一基，其中 $B_0$ 是计算基。记 $J=\\{0,\\ldots,m-1\\}$，以 $P_{\\alpha i}=|i_\\alpha\\rangle\\langle i_\\alpha|$ 表示到 $B_\\alpha$ 的第 $i$ 个基向量上的投影。给定模 $d$ 的移位 $s$ 和含 $0$ 的指标集 $T\\subseteq J$，按原论文取部分转置后的见证算子\n$$\nW^\\Gamma(T,s)=\n\\frac{d+|T|-1}{d}I\n-\\sum_{\\ell=0}^{d-1}P_{0\\ell}\\otimes P_{0,\\ell+s}\n-\\sum_{\\alpha\\in T\\setminus\\{0\\}}\\sum_{i=0}^{d-1} P_{\\alpha i}\\otimes\\overline{P_{\\alpha i}} .\n$$\n是否存在这样的 $d,m$、基族和移位 $s$，以及含 $0$ 的真子集 $S\\subsetneq J$，使 $W^\\Gamma(J,s)$ 是可分解纠缠见证，而 $W^\\Gamma(S,s)$ 是不可分解纠缠见证？",
+          "title": "删减相互无偏基能否使可分解见证变为不可分解见证？",
+          "value": "本题考察在同一相互无偏基族中删减测量设置，是否能让原本可分解的见证检测到具有正部分转置的纠缠态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joonwoo Bae",
+          "Anindita Bera",
+          "Dariusz Chruściński",
+          "Beatrix C. Hiesmayr",
+          "Daniel McNulty"
+        ],
+        "locator": "Section IX, page 8 of arXiv version 2, in the final paragraph of the conclusions.",
+        "path": "README.md",
+        "prior_credit": "The five authors pose the question in the conclusions and define the witnesses and decomposability earlier in the same paper.",
+        "revision": "c8b52dcfcf08a227db22ed197b1ebc2544a9bee0",
+        "sha256": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39"
+      },
+      "state": "preparing",
+      "target_digest": "5fad1040b90ec0c2f59c4276f9714c639b5d2856bbd6e830ead14410b26bd843"
+    }
+  }
 }
