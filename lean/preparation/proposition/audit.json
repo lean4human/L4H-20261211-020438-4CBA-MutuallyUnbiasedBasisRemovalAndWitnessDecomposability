@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is formally included. With one family member a proper subset containing the first basis cannot be selected.",
+      "clause": "ordered-bases",
+      "conclusion": "The existential package selects the same indexed bases for both the full and the retained measurements.",
+      "definitions": "A column of the corresponding complex matrix represents one indexed vector of the local orthonormal basis. The first index names the computational basis.",
+      "dependencies": "Section II, page three, explicitly orders the bases starting with the canonical basis and indexes the outcomes from zero.",
+      "hypotheses": "Strict positivity makes the dimension available for the coefficient and the first basis available for the shifted pairing.",
+      "nonvacuity": "The existential type supplies witnesses for the dimension and family size, and the body also requires actual orthonormal bases.",
+      "quantifiers": "The local dimension and family size range existentially over all positive natural numbers. One ordered family is selected for the entire question.",
+      "scope_and_credit": "The five paper authors supply the measurement construction and the original question about deleting settings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical basis indices carry no unbiasedness condition. Equal outcome labels across distinct bases are still included.",
+      "clause": "mutual-unbiasedness",
+      "conclusion": "For every distinct pair of bases the squared overlap equals the reciprocal of the positive local dimension.",
+      "definitions": "The matrix entry of the conjugate-transpose product is the inner product of the indexed columns. Its squared norm is the squared overlap.",
+      "dependencies": "Section I, page one, defines mutually unbiased orthonormal bases. Section II chooses the first basis as the canonical one.",
+      "hypotheses": "Membership in the unitary group gives orthonormal columns. Equality of the first matrix to the identity fixes the ordered computational basis.",
+      "nonvacuity": "The constraints must hold for the same family later used in both witness expressions. Passing to its subfamily preserves the constraints.",
+      "quantifiers": "Every basis matrix must be unitary and every pair of distinct indices is tested for every pair of outcome indices.",
+      "scope_and_credit": "These are the original authors' basis conditions and their canonical-basis convention for the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero residue produces unshifted computational pairings. Addition across the last outcome label wraps to the first residue.",
+      "clause": "shift-and-projectors",
+      "conclusion": "The witness definition uses the same shifted sum and the same projectors for every admissible retained set.",
+      "definitions": "Finite-index addition is modular. A matrix supported on one diagonal entry is the shifted computational tensor projector. The column times its conjugate gives the other rank-one projectors.",
+      "dependencies": "Section II, page three, defines the indexed projection products and states that the shifted outcome is reduced modulo the dimension.",
+      "hypotheses": "All outcomes lie in the chosen positive dimension. The first basis has the fixed computational labelling used by the shifted term.",
+      "nonvacuity": "Each summation is over actual finite outcomes in a positive dimension, with a single shift shared by both operators.",
+      "quantifiers": "One shift is chosen jointly with the family, and each computational outcome contributes exactly one projector paired with its shifted outcome.",
+      "scope_and_credit": "The authors' fixed computational outcome pairing is part of the precise construction compared here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With only the computational setting the final sum is empty and the identity coefficient is one. With the full set the coefficient uses the full size.",
+      "clause": "partially-transposed-operator",
+      "conclusion": "Subtracting the shifted and unshifted correlators from the scaled identity yields the specified partial transpose of equation four.",
+      "definitions": "The scalar uses the retained cardinality. Erasing the computational index leaves the settings whose second-factor projectors are conjugated entrywise before taking their Kronecker products.",
+      "dependencies": "Section II, page three, gives the partially transposed measurement operator and equations two through four give the matching normalization.",
+      "hypotheses": "The computational setting belongs to each input set actually used in the proposition, so its shifted sum occurs exactly once.",
+      "nonvacuity": "The identity coefficient is recomputed for each set. The use of the same projector data on retained indices expresses literal deletion of settings.",
+      "quantifiers": "For every admissible set of settings the construction sums over all outcomes of exactly the included noncomputational bases.",
+      "scope_and_credit": "The paper supplies the construction for any nonempty family. Its application to the retained settings specifies the setting-deletion question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and the full set fail the retention conditions. A single computational setting is allowed by retention and excluded by the smaller operator condition.",
+      "clause": "proper-retention",
+      "conclusion": "The cardinality inequality enforces at least one deletion, and both witness values use the shared shift and family.",
+      "definitions": "A finite set of indices of the original family is automatically a subset. Its cardinality is strictly below the size of the full finite type.",
+      "dependencies": "The final paragraph of Section IX supplies the deletion question, and Section II fixes the shifted setting and outcome pairings.",
+      "hypotheses": "The first basis index is required to belong to the retained set. All retained noncomputational bases keep their original column labelling and pairings.",
+      "nonvacuity": "The target requires a proper subfamily of the very same family, with common dimension, shift and computational pairing.",
+      "quantifiers": "One finite set of retained indices is chosen existentially and the two operator conditions then refer to the full universe and that retained set.",
+      "scope_and_credit": "The prose question of the five authors is formalized as setting deletion with the outcome pairings held fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite operator always has the decomposition with itself as the first summand and zero as the second.",
+      "clause": "decomposition",
+      "conclusion": "The full witness is required to admit this decomposition, and the smaller witness is required to fail the same predicate.",
+      "definitions": "The partial transpose exchanges the second row and column indices. The equality is the sum of one positive semidefinite matrix and the partial transpose of another.",
+      "dependencies": "Section I, page two, states the decomposition criterion. Section II fixes the computational basis for transposition.",
+      "hypotheses": "Both summands before partial transposition must be positive semidefinite on the product of the local outcome spaces.",
+      "nonvacuity": "Positive semidefiniteness and the exact matrix equality must both be satisfied by the two chosen components.",
+      "quantifiers": "For each operator under consideration, decomposability is an existential assertion about two matrices on the same bipartite space.",
+      "scope_and_credit": "The predicate is the paper's decomposability definition applied in its fixed computational coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite matrix may satisfy the decomposition predicate, but is excluded here by the explicit negative eigenvalue condition.",
+      "clause": "full-witness",
+      "conclusion": "The full operator must be a genuine entanglement witness and must admit the positive semidefinite decomposition.",
+      "definitions": "The operator is Hermitian because the identity and each tensor projector are Hermitian and all coefficients are real. Failure of positive semidefiniteness then means a negative eigenvalue.",
+      "dependencies": "Equation one on page one gives the witness criterion, and page three derives separable-state nonnegativity from equations two and three.",
+      "hypotheses": "Section II gives nonnegative expectation on every separable state for the admissible full family. The Lean matrix formula uses precisely that family and normalization.",
+      "nonvacuity": "The spectral condition prevents the existential proposition from using a merely positive operator as its larger witness.",
+      "quantifiers": "Both conditions on the full operator hold simultaneously for the same dimension, indexed family and shift.",
+      "scope_and_credit": "The paper's deletion question specifies a decomposable witness as the starting operator and uses its Section I witness convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A retained set consisting of the computational setting alone gives the identity minus a diagonal projection and is therefore decomposable.",
+      "clause": "retained-witness",
+      "conclusion": "The retained operator is nondecomposable and is a genuine entanglement witness, as its negative eigenvalue and the inherited separable-state bound show.",
+      "definitions": "A positive semidefinite operator is decomposable by taking its second summand to be zero. Therefore failure of decomposition forces a negative eigenvalue for this Hermitian operator.",
+      "dependencies": "Section I gives decomposability and the witness criterion. Section II gives the bound for each admissible subfamily.",
+      "hypotheses": "The retained subfamily inherits mutual unbiasedness and the computational pairing. The separable-state bound applies with the retained cardinality.",
+      "nonvacuity": "The smaller witness condition is a required conjunct. It cannot hold through the choice of a purely positive operator.",
+      "quantifiers": "The negation of the decomposition predicate applies to the single retained subfamily chosen with the full family.",
+      "scope_and_credit": "The direction from a decomposable full witness to a nondecomposable retained witness is exactly the transition asked about in Section IX.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6445c25e34660338f23206c32dc5e6ae8ff7818d7d1c20660b9714936c5cd4f",
+  "repository": "lean4human/L4H-20261211-020438-4CBA-MutuallyUnbiasedBasisRemovalAndWitnessDecomposability",
+  "reviewer_operation": "site-review-FmaHpHvSjOgb61asiwXu3yaYrJtl0Za6-tqiDlI-0KI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of the last paragraph of Section IX supplies the existence question and its direction. Section II fixes the ordered setting construction and the bound for every admissible family, which applies to the full and retained families separately. Section I fixes the witness and decomposition criteria. The clauses account for positive dimensions, ordered mutually unbiased bases, modular shift, retained settings, both operator constructions and both witness conclusions. The computational setting is retained so that its outcome pairing is preserved. Deleting it with all other pairings fixed leaves only unshifted pairings, which are decomposable by the unshifted projector calculation from Section II and the swap partial transpose in Section III. Section III gives the complete-family case explicitly.",
+  "source_digest": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39",
+  "target_id": "proposition"
+}
