@@ -24,6 +24,30 @@
           "value": "本题考察在同一相互无偏基族中删减测量设置，是否能让原本可分解的见证检测到具有正部分转置的纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and a family of size one remain in the quantifier domains. The witness conditions exclude dimension one and proper retention of the computational setting excludes size one. The zero residue remains allowed. A retained family consisting of the computational basis alone gives a positive semidefinite operator and cannot satisfy the smaller witness condition.",
+        "correspondence": {
+          "conclusion": "The full partially transposed operator must be a decomposable entanglement witness with a negative eigenvalue. The retained operator must be nondecomposable, which forces it to have a negative eigenvalue.",
+          "correspondence": "Unitary columns give the paper's indexed vectors. The sums and second-factor conjugation implement Section II. Membership and cardinality implement deletion. Positive semidefinite matrix decomposition and failure of positive semidefiniteness encode the two requested witness conditions.",
+          "definitions": "Section I gives the witness criterion and the positive semidefinite decomposition. Section II gives ordered orthonormal bases, the computational pairing, normalization and the partial transpose of equation four.",
+          "hypotheses": "Positive local dimension and family size, pairwise mutually unbiased orthonormal bases, a shared modular shift and a proper retained subset containing the computational setting specify the two witnesses.",
+          "reviewer": "site-review-FmaHpHvSjOgb61asiwXu3yaYrJtl0Za6-tqiDlI-0KI",
+          "scope": "This is the setting-deletion question with fixed outcome pairings in the paper's shifted construction. Its scope comes from Section IX and Section II of the five authors' original paper.",
+          "source_statement": "The deletion question is the first sentence of the last paragraph of Section IX on page eight of arXiv version two. It asks for a transition from a decomposable witness to a nondecomposable witness after reducing the measurement settings."
+        },
+        "dependencies": "The correspondence uses the witness definition and decomposition on pages one and two, the separable bounds and operator construction on page three, and the fixed-pairing reading of the question on page eight. The Lean statement is self-contained over Mathlib.",
+        "domains": "The parameters range over positive natural dimensions and family sizes. Finite indices range over the bases and the outcomes, and the shift ranges over all residue classes of the local dimension. Operators act on the tensor product of the two local spaces.",
+        "evidence": {
+          "audit_sha256": "093ac4053446c5155cfa448c7f3fb5884aa23d2154cf87e7dd2ea0c65e50bd98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6445c25e34660338f23206c32dc5e6ae8ff7818d7d1c20660b9714936c5cd4f"
+        },
+        "nonvacuity": "There is no implication with freely chosen inconsistent hypotheses. The existential variables must jointly satisfy the unitary, unbiasedness and subset conditions, and both witnesses must pass their respective operator tests on that same data.",
+        "preparer": "site-publication-c8b52dcfcf08a227db22ed197b1ebc2544a9bee0",
+        "reviewer": "site-review-FmaHpHvSjOgb61asiwXu3yaYrJtl0Za6-tqiDlI-0KI",
+        "source_sha256": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39",
+        "target_digest": "5fad1040b90ec0c2f59c4276f9714c639b5d2856bbd6e830ead14410b26bd843"
+      },
       "source": {
         "authors": [
           "Joonwoo Bae",
@@ -38,7 +62,7 @@
         "revision": "c8b52dcfcf08a227db22ed197b1ebc2544a9bee0",
         "sha256": "596730b171e7710ab3a17f57c74c8d760c62017f59722933acfa6ddf41f9ed39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5fad1040b90ec0c2f59c4276f9714c639b5d2856bbd6e830ead14410b26bd843"
     }
   }
